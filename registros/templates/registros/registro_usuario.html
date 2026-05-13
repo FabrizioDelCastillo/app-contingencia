@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+
+    <style>
+        body {
+            background: #f3f3f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .registro-box {
+            width: 430px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px #ccc;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .logo .rojo {
+            color: #ed1c24;
+        }
+
+        .logo .negro {
+            color: #000;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 12px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ed1c24;
+        }
+
+        .volver {
+            display: block;
+            width: 100%;
+            background: #ed1c24;
+            color: white;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 4px;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            background: black;
+        }
+
+        .mensaje-ok {
+            background: #d4edda;
+            color: #155724;
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .errorlist {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="registro-box">
+
+    <div class="logo">
+        <span class="rojo">APP</span><span class="negro">_CONTINGENCIA</span>
+    </div>
+
+    <h2>Crear Usuario</h2>
+
+    {% if mensaje_ok %}
+        <div class="mensaje-ok">
+            {{ mensaje_ok }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Crear Usuario</button>
+    </form>
+
+    <a class="volver" href="{% url 'login' %}">
+        Volver al Login
+    </a>
+
+</div>
+
+</body>
+</html>

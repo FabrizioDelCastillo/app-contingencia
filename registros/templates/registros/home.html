@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>APP_PDF_TLS_CONTINGENCIA</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #111;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 15px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-btn {
+            display: block;
+            background: #ed1c24;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .menu-btn:hover {
+            background: white;
+            color: #111;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .top {
+            text-align: right;
+            margin-bottom: 80px;
+        }
+
+        .logout {
+            color: #ed1c24;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-top: 120px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">APP_CONTINGENCIA</div>
+
+    <a class="menu-btn" href="{% url 'menu_registro' %}">REGISTRO</a>
+    <a class="menu-btn" href="{% url 'menu_reporte' %}">REPORTE</a>
+    <a class="menu-btn" href="{% url 'home' %}">INICIO</a>
+</div>
+
+<div class="content">
+    <div class="top">
+        Usuario: <strong>{{ request.user.username }}</strong> |
+        <a class="logout" href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+
+    <div class="welcome">
+        <h1>Bienvenido, {{ request.user.username }}</h1>
+        <p>Selecciona una opción del menú izquierdo.</p>
+    </div>
+</div>
+
+</body>
+</html>

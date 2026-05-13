@@ -1,0 +1,21 @@
+ 
+# Base de datos local (no se sube)
+db.sqlite3
+
+# Imágenes locales (no se suben)
+media/
+
+# Archivos de Python compilados
+__pycache__/
+*.pyc
+*.pyo
+
+# Variables de entorno secretas
+.env
+
+# VSCode
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini

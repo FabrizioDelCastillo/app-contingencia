@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #111;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 15px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .menu-btn {
+            display: block;
+            background: #ed1c24;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .top {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .logout {
+            color: #ed1c24;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .mensaje-ok {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 13px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ed1c24;
+        }
+
+        .errorlist {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">APP_CONTINGENCIA</div>
+
+    <a class="menu-btn" href="{% url 'menu_registro' %}">REGISTRO</a>
+    <a class="menu-btn" href="{% url 'menu_reporte' %}">REPORTE</a>
+    <a class="menu-btn" href="{% url 'home' %}">INICIO</a>
+</div>
+
+<div class="content">
+
+    <div class="top">
+        Usuario: <strong>{{ request.user.username }}</strong> |
+        <a class="logout" href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+
+    <div class="container">
+
+        <h2>{{ titulo }}</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje-ok">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">{{ boton }}</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

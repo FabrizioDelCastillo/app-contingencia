@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Ventas</title>
+</head>
+<body>
+
+<h2>Registros de Ventas</h2>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Fecha Registro</th>
+        <th>Tipo</th>
+        <th>Proveedor</th>
+        <th>ID-TX</th>
+        <th>WEB-ID</th>
+        <th>Tipo Documento</th>
+        <th>Número Documento</th>
+        <th>Cliente</th>
+        <th>Real S/</th>
+        <th>Usuario / Promotor</th>
+        <th>Imagen</th>
+    </tr>
+
+    {% for r in registros %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.fecha_registro }}</td>
+        <td>{{ r.tipo }}</td>
+        <td>{{ r.proveedor }}</td>
+        <td>{{ r.id_tx }}</td>
+        <td>{{ r.web_id }}</td>
+        <td>{{ r.tipo_documento }}</td>
+        <td>{{ r.numero_documento }}</td>
+        <td>{{ r.cliente }}</td>
+        <td>{{ r.real_s }}</td>
+        <td>{{ r.usuario_promotor.username }}</td>
+        <td>
+            {% if r.imagen %}
+                <a href="{{ r.imagen.url }}" target="_blank">Ver imagen</a>
+            {% else %}
+                Sin imagen
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'home' %}">Volver</a>
+
+</body>
+</html>

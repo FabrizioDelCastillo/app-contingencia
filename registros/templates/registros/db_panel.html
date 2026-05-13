@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Base de Datos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .volver {
+            background: black;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 35px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #ccc;
+            overflow-x: auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .download {
+            background: #ed1c24;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 1400px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        th {
+            background: black;
+            color: white;
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+
+        td {
+            padding: 7px;
+            border: 1px solid #ccc;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top">
+    <a class="volver" href="{% url 'home' %}">← Volver al menú</a>
+    <strong>Usuario: {{ request.user.username }}</strong>
+</div>
+
+<h1>DB - Base de Datos</h1>
+
+<div class="section">
+    <div class="section-header">
+        <h2>Tabla DEPÓSITOS</h2>
+        <a class="download" href="{% url 'descargar_depositos' %}">Descargar Excel</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Fecha Registro</th>
+            <th>Número Documento</th>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Cuenta</th>
+            <th>Fecha Abono</th>
+            <th>Num. Operación</th>
+            <th>Depósito S/</th>
+            <th>Comisión S/</th>
+            <th>Bono S/</th>
+            <th>CALLBELL</th>
+            <th>Observación Cajero</th>
+            <th>Constancia</th>
+            <th>Usuario / Promotor</th>
+            <th>Imagen</th>
+        </tr>
+
+        {% for r in depositos %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.fecha_registro|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ r.numero_documento }}</td>
+            <td>{{ r.cliente }}</td>
+            <td>{{ r.tipo }}</td>
+            <td>{{ r.cuenta }}</td>
+            <td>{{ r.fecha_abono|date:"Y-m-d" }}</td>
+            <td>{{ r.num_operacion }}</td>
+            <td>{{ r.deposito_s }}</td>
+            <td>{{ r.comision_s }}</td>
+            <td>{{ r.bono_s }}</td>
+            <td>
+                {% if r.callbell %}
+                    <a href="{{ r.callbell }}" target="_blank">Abrir</a>
+                {% endif %}
+            </td>
+            <td>{{ r.observacion_cajero }}</td>
+            <td>{{ r.constancia }}</td>
+            <td>{{ r.usuario_promotor.username }}</td>
+            <td>
+                {% if r.imagen %}
+                    <a href="{{ r.imagen.url }}" target="_blank">Ver</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="16">No hay registros de depósitos.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2>Tabla PAGOS</h2>
+        <a class="download" href="{% url 'descargar_pagos' %}">Descargar Excel</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Fecha Registro</th>
+            <th>Número Documento</th>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Cuenta</th>
+            <th>Fecha Abono</th>
+            <th>Num. Operación</th>
+            <th>Depósito S/</th>
+            <th>Comisión S/</th>
+            <th>Bono S/</th>
+            <th>CALLBELL</th>
+            <th>Observación Cajero</th>
+            <th>Constancia</th>
+            <th>Usuario / Promotor</th>
+            <th>Imagen</th>
+        </tr>
+
+        {% for r in pagos %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.fecha_registro|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ r.numero_documento }}</td>
+            <td>{{ r.cliente }}</td>
+            <td>{{ r.tipo }}</td>
+            <td>{{ r.cuenta }}</td>
+            <td>{{ r.fecha_abono|date:"Y-m-d" }}</td>
+            <td>{{ r.num_operacion }}</td>
+            <td>{{ r.deposito_s }}</td>
+            <td>{{ r.comision_s }}</td>
+            <td>{{ r.bono_s }}</td>
+            <td>
+                {% if r.callbell %}
+                    <a href="{{ r.callbell }}" target="_blank">Abrir</a>
+                {% endif %}
+            </td>
+            <td>{{ r.observacion_cajero }}</td>
+            <td>{{ r.constancia }}</td>
+            <td>{{ r.usuario_promotor.username }}</td>
+            <td>
+                {% if r.imagen %}
+                    <a href="{{ r.imagen.url }}" target="_blank">Ver</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="16">No hay registros de pagos.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2>Tabla VENTAS</h2>
+        <a class="download" href="{% url 'descargar_ventas' %}">Descargar Excel</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Fecha Registro</th>
+            <th>Tipo</th>
+            <th>Proveedor</th>
+            <th>ID-TX</th>
+            <th>WEB-ID</th>
+            <th>Tipo Documento</th>
+            <th>Número Documento</th>
+            <th>Cliente</th>
+            <th>Real S/</th>
+            <th>Usuario / Promotor</th>
+            <th>Imagen</th>
+        </tr>
+
+        {% for r in ventas %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.fecha_registro|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ r.tipo }}</td>
+            <td>{{ r.proveedor }}</td>
+            <td>{{ r.id_tx }}</td>
+            <td>{{ r.web_id }}</td>
+            <td>{{ r.tipo_documento }}</td>
+            <td>{{ r.numero_documento }}</td>
+            <td>{{ r.cliente }}</td>
+            <td>{{ r.real_s }}</td>
+            <td>{{ r.usuario_promotor.username }}</td>
+            <td>
+                {% if r.imagen %}
+                    <a href="{{ r.imagen.url }}" target="_blank">Ver</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="12">No hay registros de ventas.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

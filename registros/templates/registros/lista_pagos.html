@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Pagos</title>
+</head>
+<body>
+
+<h2>Registros de Pagos</h2>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Fecha Registro</th>
+        <th>Número Documento</th>
+        <th>Cliente</th>
+        <th>Tipo</th>
+        <th>Cuenta</th>
+        <th>Fecha Abono</th>
+        <th>Num. Operación</th>
+        <th>Depósito S/</th>
+        <th>Comisión S/</th>
+        <th>Bono S/</th>
+        <th>CALLBELL</th>
+        <th>Observación Cajero</th>
+        <th>Constancia</th>
+        <th>Usuario / Promotor</th>
+        <th>Imagen</th>
+    </tr>
+
+    {% for r in registros %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.fecha_registro }}</td>
+        <td>{{ r.numero_documento }}</td>
+        <td>{{ r.cliente }}</td>
+        <td>{{ r.tipo }}</td>
+        <td>{{ r.cuenta }}</td>
+        <td>{{ r.fecha_abono }}</td>
+        <td>{{ r.num_operacion }}</td>
+        <td>{{ r.deposito_s }}</td>
+        <td>{{ r.comision_s }}</td>
+        <td>{{ r.bono_s }}</td>
+        <td><a href="{{ r.callbell }}" target="_blank">Link</a></td>
+        <td>{{ r.observacion_cajero }}</td>
+        <td>{{ r.constancia }}</td>
+        <td>{{ r.usuario_promotor.username }}</td>
+        <td>
+            {% if r.imagen %}
+                <a href="{{ r.imagen.url }}" target="_blank">Ver imagen</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'home' %}">Volver</a>
+
+</body>
+</html>

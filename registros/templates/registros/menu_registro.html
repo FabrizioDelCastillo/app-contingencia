@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #111;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 15px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .menu-btn {
+            display: block;
+            background: #ed1c24;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            background: white;
+            color: #111;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .top {
+            text-align: right;
+            margin-bottom: 60px;
+        }
+
+        .logout {
+            color: #ed1c24;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            max-width: 850px;
+            margin: 80px auto;
+            background: white;
+            padding: 45px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px #ccc;
+        }
+
+        .botones {
+            margin-top: 45px;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: #ed1c24;
+            color: white;
+            padding: 25px 55px;
+            margin: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .btn-main:hover {
+            background: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">APP_PDF_TLS_CONTINGENCIA</div>
+
+    <a class="menu-btn" href="{% url 'menu_registro' %}">REGISTRO</a>
+    <a class="menu-btn" href="{% url 'menu_reporte' %}">REPORTE</a>
+    <a class="menu-btn" href="{% url 'home' %}">INICIO</a>
+</div>
+
+<div class="content">
+
+    <div class="top">
+        Usuario: <strong>{{ request.user.username }}</strong> |
+        <a class="logout" href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+
+    <div class="card">
+        <h1>REGISTRO</h1>
+        <p>Selecciona el formulario que deseas llenar.</p>
+
+        <div class="botones">
+            <a class="btn-main" href="{% url 'registrar_venta' %}">VENTA</a>
+            <a class="btn-main" href="{% url 'registrar_deposito' %}">DEPÓSITO</a>
+            <a class="btn-main" href="{% url 'registrar_pago' %}">PAGOS</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
